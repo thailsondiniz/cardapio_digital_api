@@ -4,8 +4,8 @@ import { type Response, type Request } from 'express'
 
 export async function criarClienteController(req: Request, res: Response) {
     try {
-        const { nome, telefone } = req.body
-        const cliente = await criarCliente(nome, telefone);
+        const { nome, telefone, restauranteId } = req.body
+        const cliente = await criarCliente(nome, telefone, restauranteId);
         return res.status(201).json(cliente)
     } catch (error) {
         return res.status(500).json({
