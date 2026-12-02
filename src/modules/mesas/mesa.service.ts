@@ -1,8 +1,8 @@
 import { prisma } from '../../config/prisma.js'
 import { Prisma } from '../../../generated/prisma/client.js'
+import { MesaType, AtualizarMesaType } from './mesa.schema.js'
 
-
-export async function criarMesa(data: Prisma.MesaCreateInput) {
+export async function criarMesa(data: MesaType) {
     return await prisma.mesa.create({ data })
 }
 
@@ -18,7 +18,7 @@ export async function buscarMesaId(idMesa: number){
     })
 }
 
-export async function atualizarMesa(idMesa: number, data: Prisma.MesaUpdateInput){
+export async function atualizarMesa(idMesa: number, data: AtualizarMesaType){
     return await prisma.mesa.update({
         where: {
             id: idMesa
