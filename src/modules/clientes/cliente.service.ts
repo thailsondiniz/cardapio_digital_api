@@ -1,11 +1,12 @@
 //Executa as regras de negócio
 import { prisma } from '../../config/prisma.js'
 
-export async function criarCliente(nome: string, telefone: string) {
+export async function criarCliente(nome: string, telefone: string, restauranteId: number) {
     return await prisma.cliente.create({
         data: {
             nome,
-            telefone
+            telefone,
+            restauranteId
         }
     });
 }
