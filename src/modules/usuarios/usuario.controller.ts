@@ -1,6 +1,5 @@
 import { criarUsuario, buscarUsuarios, buscarUsuarioId, atualizarUsuario, deletarUsuario } from "./usuario.service.js";
 import { type Response, type Request } from 'express'
-import { Prisma } from '../../../generated/prisma/client.js'
 
 
 export async function criarUsuarioController(req: Request, res: Response){
